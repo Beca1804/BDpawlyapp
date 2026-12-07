@@ -181,6 +181,15 @@ const PerroSchema = new mongoose.Schema(
       default: 'ACTIVO'
     },
 
+    saludMovil: {
+      type: new mongoose.Schema({
+        revision: String,
+        bytes: Number,
+        archivo: mongoose.Schema.Types.ObjectId
+      }, { _id: false }),
+      select: false
+    },
+
     cartilla: {
       type: CartillaSchema,
       default: () => ({
