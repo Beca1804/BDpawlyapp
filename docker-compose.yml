@@ -3,6 +3,7 @@ x-app: &app
   networks: [pawly-network]
   environment: &app-env
     PORT: 4000
+    PAWLY_PUBLIC_URL: ${PAWLY_PUBLIC_URL:-}
     MONGO_URI: mongodb://mongodb:27017/pawlydb
     REDIS_HOST: redis-stack
     REDIS_PORT: 6379

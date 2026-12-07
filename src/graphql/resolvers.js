@@ -75,6 +75,8 @@ async function autorizarRuta(usuario, path, method, operation) {
   }
 }
 
+import { listOwnedDogIds, saveOwnedDogId } from '../services/dog-id.js';
+
 export const resolvers = {
 
   // ========================================
@@ -82,6 +84,10 @@ export const resolvers = {
   // ========================================
 
   Query: {
+    misDogIds: async (_, __, { usuario }) => {
+      await autorizarRuta(usuario, '/mascotas', 'QUERY', 'misMascotas');
+      return listOwnedDogIds(usuario._id);
+    },
 
     // ========================================
     // MENÚ DINÁMICO RBAC - NEO4J
@@ -417,6 +423,11 @@ export const resolvers = {
     // ========================================
     // LOGIN CON JWT Y REDIS
     // ========================================
+
+    configurarDogId: async (_, { perroId, input }, { usuario }) => {
+      await autorizarRuta(usuario, '/mascotas', 'QUERY', 'misMascotas');
+      return saveOwnedDogId(usuario._id, perroId, input);
+    },
 
     login: async (_, { correo, password }) => {
 

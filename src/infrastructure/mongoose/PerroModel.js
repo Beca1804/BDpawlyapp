@@ -181,6 +181,20 @@ const PerroSchema = new mongoose.Schema(
       default: 'ACTIVO'
     },
 
+    dogId: {
+      type: new mongoose.Schema({
+        publicId: String,
+        publicado: Boolean,
+        mostrarFoto: Boolean,
+        permitirLlamada: Boolean,
+        permitirWhatsApp: Boolean,
+        extraviado: Boolean,
+        telefono: String
+      }, { _id: false }),
+      select: false,
+      default: undefined
+    },
+
     cartilla: {
       type: CartillaSchema,
       default: () => ({
@@ -204,5 +218,6 @@ PerroSchema.index(
 );
 
 PerroSchema.index({ usuarioId: 1, nombre: 1 });
+PerroSchema.index({ 'dogId.publicId': 1 }, { unique: true, sparse: true });
 
 export const PerroModel = mongoose.model('Perro', PerroSchema);
