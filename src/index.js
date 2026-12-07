@@ -16,6 +16,7 @@ import { conectarRabbitMQ } from './infrastructure/messaging/rabbitmq.js';
 import { PerroModel } from './infrastructure/mongoose/PerroModel.js';
 import { dogIdPage } from './services/dog-id-page.js';
 import { publicBaseUrl } from './services/dog-id.js';
+import { readHealth, writeHealth } from './services/health-sync.js';
 
 const typeDefs = fs.readFileSync(new URL('./graphql/schema.graphql', import.meta.url), 'utf8');
 
@@ -39,7 +40,13 @@ async function iniciarApp() {
   });
   await server.start();
   app.get('/p/:public_id', dogIdPage);
+  app.get('/salud/movil/:perroId', readHealth);
+  app.put('/salud/movil/:perroId', writeHealth);
   app.use('/', cors(), express.json(), expressMiddleware(server, { context: crearContexto }));
+  app.use((error, req, res, next) => {
+    if (res.headersSent) return next(error);
+    res.status(error.status === 400 ? 400 : 500).end();
+  });
   const port = Number(process.env.PORT) || 4000;
   await new Promise((resolve, reject) => {
     httpServer.once('error', reject);
