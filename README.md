@@ -20,6 +20,17 @@ La configuración genera claves locales y conserva las existentes. Los inicializ
 
 Las tres cuentas locales son `tutor@pawly.local`, `admin@pawly.local` y `superadmin@pawly.local`. Sus claves y los accesos administrativos están en `.local/cuentas-demo.txt`, excluido de Git. El inicializador solo habilita estas cuentas si se configura `DEMO_PASSWORD`. No usar estas cuentas en producción.
 
+## Dog ID
+
+`GET /p/{public_id}` sirve la ficha pública. `misDogIds` lista las mascotas
+propias y `configurarDogId` guarda la publicación, el modo extraviado y los
+permisos de contacto. El teléfono se captura en formato internacional.
+La imagen de perfil se puede configurar mediante un enlace HTTPS.
+
+El equipo puede abrir la ficha en `http://localhost:4000` y el emulador en
+`http://10.0.2.2:4000`. Para descargar o compartir un QR que funcione desde otro
+dispositivo, configura `PAWLY_PUBLIC_URL` con un origen HTTPS que sirva `/p/`.
+
 ## Pruebas
 
 ```sh
