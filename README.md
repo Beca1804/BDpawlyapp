@@ -31,6 +31,21 @@ El equipo puede abrir la ficha en `http://localhost:4000` y el emulador en
 `http://10.0.2.2:4000`. Para descargar o compartir un QR que funcione desde otro
 dispositivo, configura `PAWLY_PUBLIC_URL` con un origen HTTPS que sirva `/p/`.
 
+## Alertas de extravío y registro de mascotas
+
+`configurarAlertasExtravios` registra el consentimiento de la cuenta con su
+sesión de Pawly. `misAlertasExtravios` devuelve hasta 50 avisos activos de
+otras cuentas que se publicaron desde el consentimiento. Una ficha pública
+marcada como extraviada conserva su identificador de alerta aunque se edite.
+Despublicar la ficha o marcar al perro como encontrado cierra el aviso. Un
+nuevo extravío genera otro identificador. Si una ficha ya estaba extraviada
+antes de esta actualización, el aviso empieza cuando el propietario guarda
+de nuevo la configuración.
+
+Android usa `listarRazas` y `crearPerro` para registrar mascotas en la cuenta
+autenticada. El servidor aplica el permiso RBAC existente de creación y
+comprueba que la cuenta sea la propietaria.
+
 ## Pruebas
 
 ```sh

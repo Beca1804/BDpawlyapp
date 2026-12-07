@@ -189,6 +189,8 @@ const PerroSchema = new mongoose.Schema(
         permitirLlamada: Boolean,
         permitirWhatsApp: Boolean,
         extraviado: Boolean,
+        alertaId: String,
+        alertaDesde: Date,
         telefono: String
       }, { _id: false }),
       select: false,
@@ -228,5 +230,6 @@ PerroSchema.index(
 
 PerroSchema.index({ usuarioId: 1, nombre: 1 });
 PerroSchema.index({ 'dogId.publicId': 1 }, { unique: true, sparse: true });
+PerroSchema.index({ 'dogId.publicado': 1, 'dogId.extraviado': 1, 'dogId.alertaDesde': -1 });
 
 export const PerroModel = mongoose.model('Perro', PerroSchema);

@@ -70,7 +70,13 @@ export async function saveOwnedDogId(owner, petId, input) {
   const fields = {
     dogId: { $mergeObjects: [
       { $literal: changes },
-      { publicId: { $ifNull: ['$dogId.publicId', randomUUID()] } }
+      {
+        publicId: { $ifNull: ['$dogId.publicId', randomUUID()] },
+        alertaId: publicado && extraviado
+          ? { $ifNull: ['$dogId.alertaId', randomUUID()] } : null,
+        alertaDesde: publicado && extraviado
+          ? { $ifNull: ['$dogId.alertaDesde', '$$NOW'] } : null
+      }
     ] },
     updatedAt: '$$NOW'
   };

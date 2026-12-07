@@ -250,7 +250,21 @@ input ConfigurarDogIdInput {
   fotoPerfil: String
 }
 
+type AlertaExtravio {
+  id: ID!
+  nombre: String!
+  publicId: ID!
+  fecha: String!
+  urlPublica: String
+}
+
+type BandejaExtravios {
+  habilitadas: Boolean!
+  alertas: [AlertaExtravio!]!
+}
+
 type Query {
+  misAlertasExtravios: BandejaExtravios!
   misDogIds: [DogIdPrivado!]!
   obtenerUsuario(id: ID!): Usuario
   listarUsuarios: [Usuario!]!
@@ -285,6 +299,7 @@ type Query {
 # ========================================
 
 type Mutation {
+  configurarAlertasExtravios(habilitadas: Boolean!): Boolean!
   configurarDogId(perroId: ID!, input: ConfigurarDogIdInput!): DogIdPrivado!
   crearUsuario(input: CrearUsuarioInput!): Usuario!
 
