@@ -1,67 +1,58 @@
-
 import 'dotenv/config';
 
-import fs from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
-
+import fs from 'node:fs';
+import http from 'node:http';
 import { ApolloServer } from '@apollo/server';
-import { startStandaloneServer } from '@apollo/server/standalone';
-
-import { conectarMongo } from './infrastructure/database/mongo.js';
-import { conectarRedis } from './infrastructure/database/redis.js';
-
-// Contexto de autenticación JWT + Redis
+import { ApolloServerPluginDrainHttpServer } from '@apollo/server/plugin/drainHttpServer';
+import { expressMiddleware } from '@as-integrations/express5';
+import cors from 'cors';
+import express from 'express';
 import { crearContexto } from './auth/context.js';
-
-// Resolvers de GraphQL
 import { resolvers } from './graphql/resolvers.js';
-//conexion a neo desde graph
+import { conectarMongo } from './infrastructure/database/mongo.js';
 import { conectarNeo4j } from './infrastructure/database/neo4j.js';
-
+import { conectarRedis } from './infrastructure/database/redis.js';
 import { conectarRabbitMQ } from './infrastructure/messaging/rabbitmq.js';
+import { PerroModel } from './infrastructure/mongoose/PerroModel.js';
+import { dogIdPage } from './services/dog-id-page.js';
+import { publicBaseUrl } from './services/dog-id.js';
+import { readHealth, writeHealth } from './services/health-sync.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const typeDefs = fs.readFileSync(new URL('./graphql/schema.graphql', import.meta.url), 'utf8');
 
-// Cargar esquema GraphQL
-const typeDefs = fs.readFileSync(
-  path.join(__dirname, 'graphql', 'schema.graphql'),
-  'utf8'
-);
-
-// Iniciar PAWLYAPP
 async function iniciarApp() {
-
-  // 1. Conectar MongoDB
+  publicBaseUrl();
   await conectarMongo();
-
-  // 2. Conectar Redis
+  await PerroModel.init();
   await conectarRedis();
-
-  // 3. Conectar a neo
   await conectarNeo4j();
+  // RabbitMQ conserva el modo opcional del servidor existente.
+  await conectarRabbitMQ();
 
-// RabbitMQ es opcional: no debe impedir iniciar Apollo Server
-await conectarRabbitMQ();
-
-  // 3. Crear Apollo Server
+  const app = express();
+  app.disable('x-powered-by');
+  const httpServer = http.createServer(app);
   const server = new ApolloServer({
     typeDefs,
     resolvers,
+    plugins: [ApolloServerPluginDrainHttpServer({ httpServer })],
     includeStacktraceInErrorResponses: false
   });
-
-  // 4. Iniciar GraphQL con contexto de autenticación
-  const { url } = await startStandaloneServer(server, {
-    listen: {
-      port: Number(process.env.PORT) || 4000
-    },
-
-    context: crearContexto
+  await server.start();
+  app.get('/p/:public_id', dogIdPage);
+  app.get('/salud/movil/:perroId', readHealth);
+  app.put('/salud/movil/:perroId', writeHealth);
+  app.use('/', cors(), express.json(), expressMiddleware(server, { context: crearContexto }));
+  app.use((error, req, res, next) => {
+    if (res.headersSent) return next(error);
+    res.status(error.status === 400 ? 400 : 500).end();
   });
-
-  console.log(`PAWLYAPP GraphQL listo en: ${url}`);
+  const port = Number(process.env.PORT) || 4000;
+  await new Promise((resolve, reject) => {
+    httpServer.once('error', reject);
+    httpServer.listen(port, resolve);
+  });
+  console.log(`PAWLYAPP GraphQL listo en el puerto ${port}`);
 }
 
 iniciarApp();

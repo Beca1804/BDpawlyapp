@@ -226,7 +226,46 @@ input CrearPublicacionInput {
 # QUERIES
 # ========================================
 
+type DogIdPrivado {
+  id: ID!
+  nombre: String!
+  fotoPerfil: String
+  publicId: String
+  urlPublica: String
+  publicado: Boolean!
+  mostrarFoto: Boolean!
+  permitirLlamada: Boolean!
+  permitirWhatsApp: Boolean!
+  extraviado: Boolean!
+  telefono: String!
+}
+
+input ConfigurarDogIdInput {
+  publicado: Boolean!
+  mostrarFoto: Boolean!
+  permitirLlamada: Boolean!
+  permitirWhatsApp: Boolean!
+  extraviado: Boolean!
+  telefono: String!
+  fotoPerfil: String
+}
+
+type AlertaExtravio {
+  id: ID!
+  nombre: String!
+  publicId: ID!
+  fecha: String!
+  urlPublica: String
+}
+
+type BandejaExtravios {
+  habilitadas: Boolean!
+  alertas: [AlertaExtravio!]!
+}
+
 type Query {
+  misAlertasExtravios: BandejaExtravios!
+  misDogIds: [DogIdPrivado!]!
   obtenerUsuario(id: ID!): Usuario
   listarUsuarios: [Usuario!]!
 
@@ -260,6 +299,8 @@ type Query {
 # ========================================
 
 type Mutation {
+  configurarAlertasExtravios(habilitadas: Boolean!): Boolean!
+  configurarDogId(perroId: ID!, input: ConfigurarDogIdInput!): DogIdPrivado!
   crearUsuario(input: CrearUsuarioInput!): Usuario!
 
   login(

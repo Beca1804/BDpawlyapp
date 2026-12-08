@@ -50,6 +50,11 @@ const UsuarioSchema = new mongoose.Schema(
       default: ''
     },
 
+    alertasExtraviosDesde: {
+      type: Date,
+      default: null
+    },
+
     estado: {
       type: String,
       enum: {

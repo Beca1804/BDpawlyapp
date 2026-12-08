@@ -75,6 +75,9 @@ async function autorizarRuta(usuario, path, method, operation) {
   }
 }
 
+import { listOwnedDogIds, saveOwnedDogId } from '../services/dog-id.js';
+import { alertasExtravios, configurarAlertasExtravios } from '../services/alertas-extravios.js';
+
 export const resolvers = {
 
   // ========================================
@@ -82,6 +85,15 @@ export const resolvers = {
   // ========================================
 
   Query: {
+    misAlertasExtravios: async (_, __, { usuario }) => {
+      if (!usuario) throw errorAutenticacion();
+      return alertasExtravios(usuario);
+    },
+
+    misDogIds: async (_, __, { usuario }) => {
+      await autorizarRuta(usuario, '/mascotas', 'QUERY', 'misMascotas');
+      return listOwnedDogIds(usuario._id);
+    },
 
     // ========================================
     // MENÚ DINÁMICO RBAC - NEO4J
@@ -413,10 +425,19 @@ export const resolvers = {
   // ========================================
 
   Mutation: {
+    configurarAlertasExtravios: async (_, { habilitadas }, { usuario }) => {
+      if (!usuario) throw errorAutenticacion();
+      return configurarAlertasExtravios(usuario._id, habilitadas);
+    },
 
     // ========================================
     // LOGIN CON JWT Y REDIS
     // ========================================
+
+    configurarDogId: async (_, { perroId, input }, { usuario }) => {
+      await autorizarRuta(usuario, '/mascotas', 'QUERY', 'misMascotas');
+      return saveOwnedDogId(usuario._id, perroId, input);
+    },
 
     login: async (_, { correo, password }) => {
 
