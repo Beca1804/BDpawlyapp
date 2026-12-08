@@ -1,7 +1,7 @@
 import 'dotenv/config';
-import amqp from 'amqplib';
 import cassandra from 'cassandra-driver';
 import { validarEventoAuditoria } from '../infrastructure/messaging/evento-auditoria.js';
+import { abrirConexionRabbitMQ, COLA_AUDITORIA, declararColaAuditoria } from '../infrastructure/messaging/rabbitmq-connection.js';
 
 const scylla = new cassandra.Client({
   contactPoints: [process.env.SCYLLA_HOST || 'scylladb'],
@@ -15,15 +15,15 @@ let cerrando = false;
 
 async function iniciarWorker() {
   await scylla.connect();
-  conexion = await amqp.connect(process.env.RABBITMQ_URL, {timeout:5000});
+  conexion = await abrirConexionRabbitMQ();
   conexion.on('error', () => console.error('[WORKER] Conexión AMQP interrumpida'));
   conexion.on('close', () => { if (!cerrando) process.exit(1); });
   canal = await conexion.createChannel();
   canal.on('error', () => console.error('[WORKER] Error del canal AMQP'));
   canal.on('close', () => { if (!cerrando) process.exit(1); });
-  await canal.assertQueue('auditoria.eventos', {durable:true});
+  await declararColaAuditoria(canal);
   await canal.prefetch(50);
-  await canal.consume('auditoria.eventos', async mensaje => {
+  await canal.consume(COLA_AUDITORIA, async mensaje => {
     if (!mensaje) return;
     let evento;
     try {
@@ -49,7 +49,7 @@ async function iniciarWorker() {
       if (!cerrando) canal.nack(mensaje,false,true);
     }
   }, {noAck:false});
-  console.log('[WORKER] Consumiendo auditoria.eventos con prefetch 50');
+  console.log(`[WORKER] Consumiendo ${COLA_AUDITORIA} con prefetch 50`);
 }
 async function cerrar() {
   cerrando=true;

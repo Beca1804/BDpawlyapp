@@ -61,6 +61,12 @@ El modo completo conserva las asignaciones de roles existentes en la base Neo4j 
 
 Después del despliegue, comprueba `Neo4j conectado correctamente` en los logs. Prueba `miMenu` con un tutor y un administrador y verifica que el acceso a `listarUsuarios` devuelva `FORBIDDEN` para el tutor.
 
+## RabbitMQ en CloudAMQP
+
+En **Environment** del servicio web de la API GraphQL y del **Background Worker** de auditoría, configura `RABBITMQ_URL` con la URL `amqps://` completa de CloudAMQP, incluido el vhost. Usa el puerto TLS `5671` y conserva la contraseña tal como viene codificada en la URL del proveedor. Para una prueba local contra CloudAMQP, guarda la URL en `.local/rabbitmq.env`, que Git ignora. Docker Compose sigue usando el broker local `rabbitmq:5672` con `amqp://`.
+
+La API publica los eventos y el worker los consume con `npm run worker`. El worker también necesita acceso a ScyllaDB con su configuración habitual y la tabla `auditoria.logs_eventos` preparada. Los dos servicios declaran la misma cola durable `auditoria.eventos`. RabbitMQ la enlaza automáticamente al exchange directo predeterminado (`""`) con la routing key `auditoria.eventos`. En RabbitMQ Management, selecciona el vhost de CloudAMQP y revisa **Queues and Streams → auditoria.eventos → Bindings**. Con el worker arrancado, la cola debe mostrar un consumidor.
+
 ## Dog ID
 
 `GET /p/{public_id}` sirve la ficha pública. `misDogIds` lista las mascotas
