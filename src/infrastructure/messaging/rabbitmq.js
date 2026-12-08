@@ -1,8 +1,7 @@
 
-import amqp from 'amqplib';
 import { crearEventoAuditoria } from './evento-auditoria.js';
+import { abrirConexionRabbitMQ, COLA_AUDITORIA, declararColaAuditoria } from './rabbitmq-connection.js';
 
-const COLA_AUDITORIA = 'auditoria.eventos';
 const REINTENTO_MS = 5000;
 
 let conexion = null;
@@ -39,27 +38,14 @@ export async function conectarRabbitMQ() {
     let nuevaConexion = null;
 
     try {
-      const url = process.env.RABBITMQ_URL;
+      const url = process.env.RABBITMQ_URL?.trim();
 
       if (!url) {
         console.warn('[RABBITMQ] URL no configurada');
         return false;
       }
 
-      nuevaConexion = await amqp.connect(url, {
-        timeout: 5000
-      });
-
-      const nuevoCanal =
-        await nuevaConexion.createConfirmChannel();
-
-      await nuevoCanal.assertQueue(COLA_AUDITORIA, {
-        durable: true
-      });
-
-      conexion = nuevaConexion;
-      canal = nuevoCanal;
-
+      nuevaConexion = await abrirConexionRabbitMQ(url);
       nuevaConexion.on('error', (error) => {
         console.warn(
           '[RABBITMQ] Error de conexión:',
@@ -73,11 +59,11 @@ export async function conectarRabbitMQ() {
         if (conexion === nuevaConexion) {
           conexion = null;
           canal = null;
+          programarReconexion();
         }
-
-        programarReconexion();
       });
 
+      const nuevoCanal = await nuevaConexion.createConfirmChannel();
       nuevoCanal.on('error', (error) => {
         console.warn(
           '[RABBITMQ] Error del canal:',
@@ -88,9 +74,19 @@ export async function conectarRabbitMQ() {
       nuevoCanal.on('close', () => {
         if (canal === nuevoCanal) {
           canal = null;
+          conexion = null;
+          void nuevaConexion.close().catch(() => {});
           programarReconexion();
         }
       });
+
+      await declararColaAuditoria(nuevoCanal);
+      if (cerrando) {
+        await nuevaConexion.close();
+        return false;
+      }
+      conexion = nuevaConexion;
+      canal = nuevoCanal;
 
       console.log('[RABBITMQ] Conectado correctamente');
       return true;
