@@ -1,15 +1,45 @@
 import 'dotenv/config';
 import fs from 'node:fs/promises';
 import mongoose from 'mongoose';
-import neo4j from 'neo4j-driver';
+import {
+  cerrarNeo4j,
+  conectarNeo4j,
+  obtenerSesionNeo4j
+} from '../src/infrastructure/database/neo4j.js';
 import { UsuarioModel, RazaModel } from '../src/infrastructure/mongoose/index.js';
-const driver = neo4j.driver(process.env.NEO4J_URI, neo4j.auth.basic(process.env.NEO4J_USER || 'neo4j', process.env.NEO4J_PASSWORD));
-const session = driver.session();
+
+const args = process.argv.slice(2);
+const catalogOnly = args.length === 1 && args[0] === '--catalog-only';
+if (args.length && !catalogOnly) {
+  throw new Error('Uso: npm run init:rbac -- [--catalog-only]');
+}
+
+const session = obtenerSesionNeo4j();
 try {
-  await mongoose.connect(process.env.MONGO_URI);
-  await driver.verifyConnectivity();
-  const cypher = await fs.readFile(new URL('./init/init-rbac.cql',import.meta.url),'utf8');
-  for (const statement of cypher.split(';').map(s=>s.trim()).filter(Boolean)) await session.run(statement);
+  if (!catalogOnly) {
+    await mongoose.connect(process.env.MONGO_URI);
+  }
+  await conectarNeo4j();
+  const cypher = await fs.readFile(new URL('./init/init-rbac.cql', import.meta.url), 'utf8');
+  for (const statement of cypher.split(';').map((part) => part.trim()).filter(Boolean)) {
+    await session.executeWrite((tx) => tx.run(statement));
+  }
+
+  if (catalogOnly) {
+    console.log('Catálogo RBAC preparado.');
+  } else {
+    await vincularUsuarios(session);
+    console.log('Catálogo RBAC y usuarios preparados.');
+  }
+} finally {
+  try {
+    await session.close();
+  } finally {
+    await Promise.all([cerrarNeo4j(), mongoose.disconnect()]);
+  }
+}
+
+async function vincularUsuarios(session) {
   // Vincular cuentas existentes sin reemplazar sus roles previamente asignados.
   for (const user of await UsuarioModel.find()) {
     await session.run(`MERGE (u:User {id:$id}) SET u.email=$email
@@ -29,5 +59,4 @@ try {
     }
     if (!await RazaModel.exists({nombre:'Mestizo demo'})) await RazaModel.create({nombre:'Mestizo demo',tamanoPromedio:'MEDIANO',esperanzaVidaMin:10,esperanzaVidaMax:16});
   }
-  console.log('Catálogo RBAC y usuarios preparados.');
-} finally { await session.close();await driver.close();await mongoose.disconnect(); }
+}
