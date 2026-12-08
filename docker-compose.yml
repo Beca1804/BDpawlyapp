@@ -5,9 +5,6 @@ x-app: &app
     PORT: 4000
     PAWLY_PUBLIC_URL: ${PAWLY_PUBLIC_URL:-}
     MONGO_URI: mongodb://mongodb:27017/pawlydb
-    REDIS_HOST: redis-stack
-    REDIS_PORT: 6379
-    REDIS_PASSWORD: ${REDIS_PASSWORD:?Configura REDIS_PASSWORD}
     JWT_SECRET: ${JWT_SECRET:?Configura JWT_SECRET}
     SESSION_TTL: 3600
     HISTORY_CACHE_TTL: 60
@@ -104,6 +101,11 @@ services:
     restart: on-failure
   api:
     <<: *app
+    environment:
+      <<: *app-env
+      REDIS_HOST: redis-stack
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?Configura REDIS_PASSWORD}
     restart: unless-stopped
     ports: ['127.0.0.1:4000:4000']
     depends_on:

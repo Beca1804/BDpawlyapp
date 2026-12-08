@@ -3,7 +3,7 @@ import { performance } from 'node:perf_hooks';
 import { GraphQLError } from 'graphql';
 
 import { redisClient } from '../infrastructure/database/redis.js';
-import { generarToken } from '../auth/jwt.js';
+import { generarToken, SESSION_TTL } from '../auth/jwt.js';
 
 import {
   publicarEventoAuditoria
@@ -457,12 +457,10 @@ export const resolvers = {
       const { token, jti } = generarToken(usuario);
 
       // 5. Guardar sesión en Redis
-      const ttl = Number(process.env.SESSION_TTL) || 3600;
-
       await redisClient.set(
         `sesion:${jti}`,
         usuario._id.toString(),
-        { EX: ttl }
+        { EX: SESSION_TTL }
       );
 
       console.log('[LOGIN] Sesión registrada en Redis');

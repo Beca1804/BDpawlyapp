@@ -20,6 +20,14 @@ La configuración genera claves locales y conserva las existentes. Los inicializ
 
 Las tres cuentas locales son `tutor@pawly.local`, `admin@pawly.local` y `superadmin@pawly.local`. Sus claves y los accesos administrativos están en `.local/cuentas-demo.txt`, excluido de Git. El inicializador solo habilita estas cuentas si se configura `DEMO_PASSWORD`. No usar estas cuentas en producción.
 
+## Redis en Render
+
+En `pawly-redis`, abre **Connect** y copia la **Internal URL**. En **Environment** del servicio web que ejecuta `node src/index.js` (`api` en Docker Compose), guarda esa URL como `REDIS_URL`. El servicio web y `pawly-redis` deben estar en el mismo workspace y región. Conserva la URL completa y su esquema, incluido `rediss://` si corresponde.
+
+La API da prioridad a `REDIS_URL`. Solo la API usa Redis para las sesiones y la caché de razas. `worker-auditoria`, `init-rbac`, `init-scylla` y `demo` no requieren variables de Redis en Render. En local, Docker Compose conecta la API a `redis-stack:6379` con `REDIS_PASSWORD`.
+
+Conserva el `JWT_SECRET` del servicio web. `SESSION_TTL` y `HISTORY_CACHE_TTL` son variables opcionales, expresadas en segundos. Sus valores predeterminados son `3600` para JWT y sesión, y `60` para la caché de razas. Si la instancia gratuita de Render se reinicia, se pierden las sesiones activas y los usuarios deben iniciar sesión de nuevo.
+
 ## Dog ID
 
 `GET /p/{public_id}` sirve la ficha pública. `misDogIds` lista las mascotas
