@@ -7,3 +7,4 @@ npm-debug.log
 .DS_Store
 .demo-credentials.txt
 .local/
+scylladb_cluster_*_ca.pem
