@@ -1,0 +1,55 @@
+Bienvenido a Pawly. Estos Términos y condiciones regulan el uso de la aplicación Pawly para Android y del sitio web de Pawly. Al crear una cuenta o usar el servicio, aceptas estos términos. Si no estás de acuerdo con ellos, no uses Pawly.
+
+1. El servicio
+Pawly te ayuda a cuidar a tus mascotas: guardar su información y cartilla, registrar paseos y actividad, programar recordatorios, consultar un catálogo de razas, crear una placa de identificación Dog ID y recibir alertas de mascotas extraviadas. Puedes usar la misma Cuenta Pawly en Android y en la web.
+Algunas funciones dependen de tu conexión a internet, de los sensores de tu teléfono y de los permisos que concedas en Android.
+
+2. Tu cuenta
+• Debes ser mayor de 18 años o contar con la autorización de tu madre, padre o tutor.
+• La información que registres debe ser verdadera y estar actualizada.
+• Eres responsable de mantener segura tu contraseña y de la actividad que ocurra en tu cuenta. Si crees que alguien entró sin autorización, cambia tu contraseña de inmediato y avísanos.
+• Si activas el acceso con huella o rostro, cualquier persona con biometría registrada en tu teléfono podría entrar a tu cuenta.
+
+3. Uso permitido
+Te comprometes a usar Pawly de forma lícita y respetuosa. No está permitido:
+• Entrar a cuentas ajenas o intentar evadir las medidas de seguridad.
+• Interferir con el funcionamiento del servicio o enviar código malicioso.
+• Publicar información falsa, ofensiva o de otras personas sin su autorización.
+• Usar la placa Dog ID o las alertas de extravío para acosar, engañar o poner en riesgo a personas o animales.
+Podemos suspender o cancelar cuentas que incumplan estas reglas.
+
+4. Tu contenido
+Las fotos, datos y documentos que subes siguen siendo tuyos. Nos das permiso de guardarlos y mostrarlos únicamente para prestarte el servicio, por ejemplo, para que aparezcan en tu cuenta o en la ficha pública que tú decidas publicar.
+
+5. Placa Dog ID y alertas de extravío
+Tú decides si la ficha de tu mascota es pública y qué datos muestra. Cualquier persona que escanee la placa podrá ver esa información. Pawly no garantiza que una mascota extraviada sea encontrada ni se hace responsable del uso que terceros hagan de los datos que elegiste publicar.
+
+6. Salud de tu mascota
+Los consejos, recordatorios y registros de Pawly son informativos y no sustituyen la consulta con un médico veterinario. Ante cualquier emergencia, acude directamente a una clínica veterinaria.
+
+7. Paseos y actividad
+La distancia, los pasos y la ubicación son estimaciones que pueden variar según tu teléfono, la señal y la batería. Durante los paseos, pon atención a tu entorno y a tu mascota, respeta las normas de tránsito y evita usar el teléfono mientras caminas.
+
+8. Disponibilidad y cambios del servicio
+Trabajamos para que Pawly esté disponible siempre, pero puede haber interrupciones por mantenimiento o fallas técnicas. Podemos agregar, modificar o retirar funciones para mejorar el servicio.
+
+9. Propiedad intelectual
+La marca Pawly, su logotipo, el diseño de la app y del sitio, y su software nos pertenecen o los usamos con autorización. Los mapas y otros contenidos de terceros se rigen por sus propias licencias.
+
+10. Costo
+Actualmente Pawly es gratuita. Si en el futuro se agregan funciones de pago, te informaremos el precio y las condiciones antes de cualquier cobro.
+
+11. Privacidad
+El tratamiento de tus datos personales se describe en nuestro Aviso de privacidad, que puedes consultar en la app y en el sitio web.
+
+12. Cancelación de tu cuenta
+Puedes dejar de usar Pawly cuando quieras. Si quieres eliminar tu cuenta, puedes solicitarlo a Pawly. Cerrar sesión o desinstalar la app no elimina tu cuenta.
+
+13. Responsabilidad
+Pawly se ofrece tal como está, en la medida que lo permite la ley. No somos responsables de daños derivados de un uso indebido de la app, de fallas en tu dispositivo o conexión, ni de decisiones tomadas solo con base en la información de Pawly. Nada en estos términos limita los derechos que te otorga la Ley Federal de Protección al Consumidor.
+
+14. Cambios a estos términos
+Podemos actualizar estos términos. Publicaremos la nueva versión en la app y en el sitio web con su número de versión y fecha, y te avisaremos de los cambios importantes.
+
+15. Legislación aplicable
+Estos términos se rigen por las leyes de los Estados Unidos Mexicanos.

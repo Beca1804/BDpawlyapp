@@ -7,3 +7,4 @@ export { RegistroMedicoModel } from './RegistroMedicoModel.js';
 export { CitaVeterinariaModel } from './CitaVeterinariaModel.js';
 export { PublicacionModel } from './PublicacionModel.js';
 export { SeguimientoModel } from './SeguimientoModel.js';
+export { DocumentoLegalModel } from './DocumentoLegalModel.js';

@@ -79,6 +79,7 @@ async function autorizarRuta(usuario, path, method, operation) {
 
 import { findPublicDogId, listOwnedDogIds, saveOwnedDogId } from '../services/dog-id.js';
 import { alertasExtravios, configurarAlertasExtravios } from '../services/alertas-extravios.js';
+import { obtenerDocumentoLegal } from '../services/documentos-legales.js';
 
 export const resolvers = {
   Usuario: {
@@ -90,6 +91,9 @@ export const resolvers = {
   // ========================================
 
   Query: {
+    // Pública: Android y la web la consultan antes de iniciar sesión. Lee MongoDB en cada solicitud.
+    documentoLegal: (_, { tipo }) => obtenerDocumentoLegal(tipo),
+
     // Reutiliza la proyección pública y la comprobación de publicación del HTML existente.
     publicDogId: (_, { publicId }) => findPublicDogId(publicId),
 

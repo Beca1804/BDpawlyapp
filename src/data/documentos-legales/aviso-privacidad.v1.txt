@@ -1,0 +1,52 @@
+En Pawly sabemos que la información sobre ti y tus mascotas es importante. Este Aviso de privacidad explica qué datos personales tratamos cuando usas la aplicación Pawly para Android y el sitio web de Pawly, para qué los usamos, con quién los compartimos y cómo puedes ejercer tus derechos.
+
+1. Responsable del tratamiento
+Pawly es responsable del tratamiento de tus datos personales.
+
+2. Datos personales que tratamos
+• Datos de cuenta: nombre, correo electrónico y contraseña. La contraseña se guarda cifrada mediante un algoritmo de resumen y nunca en texto legible.
+• Datos de perfil opcionales: teléfono, ciudad y foto de perfil.
+• Datos de tus mascotas: nombre, raza, sexo, tamaño, fecha de nacimiento, peso, color, fotografía, número de microchip, cartilla de vacunación, desparasitaciones, citas veterinarias y observaciones que registres.
+• Expediente de Salud: cuando sincronizas Salud desde Android, guardamos una copia de las vacunas, desparasitaciones, documentos y firmas que agregaste.
+• Actividad y paseos: pasos, distancia y tiempo de actividad. Para registrar un paseo, la app usa la ubicación del dispositivo y el sensor de pasos; el recorrido detallado se guarda en tu teléfono.
+• Placa Dog ID: la configuración de la ficha pública de cada mascota y el teléfono de contacto que decidas mostrar.
+• Datos técnicos y de seguridad: dirección IP, fecha y resultado de inicios de sesión y otras operaciones de cuenta, y los identificadores de sesión necesarios para mantenerla activa.
+
+No te pedimos datos personales sensibles. Te pedimos no incluir información de ese tipo en los campos de texto libre.
+
+3. Finalidades
+Usamos tus datos para:
+• Crear y administrar tu Cuenta Pawly, verificar tu correo e iniciar sesión en Android y en la web.
+• Mostrar y guardar la información de tus mascotas, su cartilla, su actividad y sus recordatorios.
+• Publicar la ficha Dog ID de una mascota cuando tú lo decides.
+• Enviarte códigos de verificación, avisos de seguridad de la cuenta y, si los activas, alertas de mascotas extraviadas.
+• Proteger el servicio: limitar intentos de acceso, detectar usos indebidos y llevar un registro de las operaciones de la cuenta.
+
+No vendemos tus datos ni los usamos para publicidad.
+
+4. Placa Dog ID y alertas de extravío
+La ficha Dog ID es pública solo si tú la publicas. Muestra el nombre de la mascota y, únicamente si lo autorizas, su foto, su estado de extravío y los botones para llamarte o escribirte por WhatsApp. Cualquier persona que escanee la placa podrá ver esa información. Puedes cambiar estos permisos o despublicar la ficha en cualquier momento desde Perfil → Placa QR.
+Si activas las alertas de extravío, recibirás avisos de mascotas reportadas como extraviadas por otros usuarios. Si marcas a tu mascota como extraviada, las personas que tengan activadas esas alertas podrán ver su nombre y el enlace a su ficha pública.
+
+5. Ubicación, sensores y acceso biométrico
+La ubicación y el sensor de pasos solo se usan mientras registras un paseo, y necesitan tu permiso en Android. Durante un paseo activo verás una notificación permanente. Puedes retirar estos permisos desde los ajustes de Android; las funciones de paseo dejarán de estar disponibles.
+El acceso con huella o rostro es opcional. Android hace la comprobación y Pawly solo recibe el resultado; nunca recibe tu huella ni la imagen de tu rostro.
+
+6. Con quién compartimos tus datos
+Para operar Pawly usamos proveedores que procesan datos por nuestra cuenta y bajo nuestras instrucciones: servicios de alojamiento de la API y del sitio web, bases de datos en la nube, servicios de mensajería interna, envío de correos electrónicos y mapas. Algunos de estos proveedores pueden almacenar datos fuera de México.
+No compartimos tus datos con otros terceros, salvo cuando lo exija una ley o una autoridad competente.
+
+7. Conservación
+Conservamos tus datos mientras tu cuenta esté activa. Los registros de seguridad se conservan solo el tiempo necesario para proteger el servicio. Cerrar sesión o desinstalar la app no elimina tu cuenta; si quieres eliminarla, puedes solicitarlo a Pawly.
+
+8. Tus derechos
+Puedes acceder a tus datos, rectificarlos, cancelarlos u oponerte a su uso (derechos ARCO), así como revocar tu consentimiento o limitar su uso. Muchos datos los puedes corregir tú mismo desde tu perfil. Para cualquier otra solicitud, contacta a Pawly indicando tu nombre, el correo de tu cuenta y lo que solicitas. Nunca te pediremos tu contraseña.
+
+9. Seguridad
+La app y el sitio se comunican con nuestros servidores mediante conexiones cifradas (HTTPS). Las contraseñas se guardan cifradas y las sesiones pueden revocarse. Ningún sistema es completamente infalible, por eso te recomendamos usar una contraseña única y no compartir tu cuenta.
+
+10. Menores de edad
+Pawly está dirigida a personas mayores de 18 años. Si eres menor de edad, usa Pawly con la autorización y supervisión de tu madre, padre o tutor.
+
+11. Cambios a este aviso
+Cuando actualicemos este aviso publicaremos la nueva versión en la app y en el sitio web, con su número de versión y fecha. Si un cambio requiere tu consentimiento, te lo pediremos antes de aplicarlo.

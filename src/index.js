@@ -18,6 +18,7 @@ import { PerroModel } from './infrastructure/mongoose/PerroModel.js';
 import { UsuarioModel } from './infrastructure/mongoose/UsuarioModel.js';
 import { iniciarAvisosCuenta } from './services/accounts.js';
 import { dogIdPage } from './services/dog-id-page.js';
+import { cargarDocumentosLegalesAlIniciar } from './services/documentos-legales.js';
 import { publicBaseUrl } from './services/dog-id.js';
 import { readHealth, writeHealth } from './services/health-sync.js';
 import { graphqlCorsOptions } from './http/cors.js';
@@ -30,6 +31,8 @@ async function iniciarApp() {
   await conectarMongo();
   await PerroModel.init();
   await UsuarioModel.init();
+  // Inserta solo los documentos legales que falten; no modifica los registros existentes.
+  await cargarDocumentosLegalesAlIniciar();
   await conectarRedis();
   await conectarNeo4j();
   // RabbitMQ conserva el modo opcional del servidor existente.
