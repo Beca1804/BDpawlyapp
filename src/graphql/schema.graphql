@@ -7,6 +7,45 @@ type Usuario {
   ciudad: String
   estado: String!
   rol: String!
+  correoVerificado: Boolean
+}
+
+type ResultadoRegistro {
+  aceptado: Boolean!
+}
+
+type EnvioCodigoCuenta {
+  aceptado: Boolean!
+  expiraEnSegundos: Int!
+  reenvioEnSegundos: Int!
+}
+
+type InicioRegistro {
+  aceptado: Boolean!
+  expiraEnSegundos: Int!
+  reenvioEnSegundos: Int!
+  ticketRegistro: String!
+}
+
+type AutorizacionRecuperacion {
+  autorizacion: String!
+  expiraEnSegundos: Int!
+}
+
+type CredencialActualizada {
+  requiereNuevoLogin: Boolean!
+}
+
+input IniciarRegistroInput {
+  nombre: String!
+  correo: String!
+  password: String!
+}
+
+input ActualizarPerfilInput {
+  nombre: String
+  telefono: String
+  ciudad: String
 }
 
 type AuthPayload {
@@ -312,7 +351,17 @@ type Query {
 type Mutation {
   configurarAlertasExtravios(habilitadas: Boolean!): Boolean!
   configurarDogId(perroId: ID!, input: ConfigurarDogIdInput!): DogIdPrivado!
-  crearUsuario(input: CrearUsuarioInput!): Usuario!
+  crearUsuario(input: CrearUsuarioInput!): Usuario! @deprecated(reason: "Usa iniciarRegistro y verificarCorreo.")
+  iniciarRegistro(input: IniciarRegistroInput!): InicioRegistro!
+  reenviarCodigoVerificacion(ticketRegistro: String!): EnvioCodigoCuenta!
+  verificarCorreo(correo: String!, ticketRegistro: String!, codigo: String!): ResultadoRegistro!
+  solicitarRecuperacionPassword(correo: String!): EnvioCodigoCuenta!
+  verificarCodigoRecuperacion(correo: String!, codigo: String!): AutorizacionRecuperacion!
+  restablecerPassword(autorizacion: String!, nuevaPassword: String!): CredencialActualizada!
+  actualizarPerfil(input: ActualizarPerfilInput!): Usuario!
+  cambiarPassword(passwordActual: String!, nuevaPassword: String!): CredencialActualizada!
+  solicitarCambioCorreo(nuevoCorreo: String!, passwordActual: String!): EnvioCodigoCuenta!
+  confirmarCambioCorreo(nuevoCorreo: String!, codigo: String!): CredencialActualizada!
 
   login(
     correo: String!

@@ -13,6 +13,7 @@ export function generarToken(usuario) {
     {
       sub: usuario._id.toString(),
       jti,
+      ver: usuario.versionSesion ?? 0,
       rol: usuario.rol
     },
     process.env.JWT_SECRET,
