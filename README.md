@@ -78,6 +78,14 @@ El equipo puede abrir la ficha en `http://localhost:4000` y el emulador en
 `http://10.0.2.2:4000`. Para descargar o compartir un QR que funcione desde otro
 dispositivo, configura `PAWLY_PUBLIC_URL` con un origen HTTPS que sirva `/p/`.
 
+### Publicación de las placas en Vercel
+
+GraphQL permite `https://pawly-web-chi.vercel.app`, `https://pawly-web.onrender.com`, Apollo Sandbox y los orígenes locales de Vite y la demo. Si otro cliente web requiere acceso, agrega su origen exacto a `PAWLY_CORS_ORIGINS` en Render, separado por comas de los demás. Los clientes nativos pueden seguir consultando GraphQL sin enviar `Origin`.
+
+1. Despliega la API con `publicDogId` y conserva el valor actual de `PAWLY_PUBLIC_URL`. Revisa en los logs de Render las conexiones de MongoDB, Redis, Neo4j y RabbitMQ. En el servicio del worker, revisa la conexión a ScyllaDB y el consumidor de `auditoria.eventos`.
+2. Desde Pawly Web en Vercel, verifica `login`, `me`, `miMenu`, `listarPerros`, `listarRazas` y `misDogIds` con una cuenta de prueba. Comprueba que `listarUsuarios` funcione con un administrador y que el tutor reciba `FORBIDDEN`. En una pestaña privada abre `/p/{publicId}` con una placa de prueba publicada y verifica que solo se muestren los campos autorizados. Comprueba la misma placa con el origen impreso en su QR anterior.
+3. Después de las verificaciones, configura `PAWLY_PUBLIC_URL=https://pawly-web-chi.vercel.app` en la API de Render y aplica el cambio mediante un despliegue. Revisa que `misDogIds` devuelva el nuevo origen para `urlPublica` con el mismo `publicId`. Conserva la ruta HTML `/p/:public_id` del backend y los dominios de los QR anteriores.
+
 ## Alertas de extravío y registro de mascotas
 
 `configurarAlertasExtravios` registra el consentimiento de la cuenta con su

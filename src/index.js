@@ -17,11 +17,13 @@ import { PerroModel } from './infrastructure/mongoose/PerroModel.js';
 import { dogIdPage } from './services/dog-id-page.js';
 import { publicBaseUrl } from './services/dog-id.js';
 import { readHealth, writeHealth } from './services/health-sync.js';
+import { graphqlCorsOptions } from './http/cors.js';
 
 const typeDefs = fs.readFileSync(new URL('./graphql/schema.graphql', import.meta.url), 'utf8');
 
 async function iniciarApp() {
   publicBaseUrl();
+  const corsOptions = graphqlCorsOptions();
   await conectarMongo();
   await PerroModel.init();
   await conectarRedis();
@@ -42,7 +44,7 @@ async function iniciarApp() {
   app.get('/p/:public_id', dogIdPage);
   app.get('/salud/movil/:perroId', readHealth);
   app.put('/salud/movil/:perroId', writeHealth);
-  app.use('/', cors(), express.json(), expressMiddleware(server, { context: crearContexto }));
+  app.use('/', cors(corsOptions), express.json(), expressMiddleware(server, { context: crearContexto }));
   app.use((error, req, res, next) => {
     if (res.headersSent) return next(error);
     res.status(error.status === 400 ? 400 : 500).end();
