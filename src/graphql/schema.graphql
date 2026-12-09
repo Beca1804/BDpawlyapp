@@ -226,6 +226,15 @@ input CrearPublicacionInput {
 # QUERIES
 # ========================================
 
+# Proyección pública que comparte las preferencias de Dog ID con la ficha HTML.
+type DogIdPublico {
+  nombre: String!
+  foto: String
+  llamada: String
+  whatsapp: String
+  extraviado: Boolean!
+}
+
 type DogIdPrivado {
   id: ID!
   nombre: String!
@@ -264,6 +273,8 @@ type BandejaExtravios {
 }
 
 type Query {
+  # Cualquier visitante puede consultar una placa publicada por su UUID.
+  publicDogId(publicId: ID!): DogIdPublico
   misAlertasExtravios: BandejaExtravios!
   misDogIds: [DogIdPrivado!]!
   obtenerUsuario(id: ID!): Usuario

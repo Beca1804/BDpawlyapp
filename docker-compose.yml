@@ -4,6 +4,7 @@ x-app: &app
   environment: &app-env
     PORT: 4000
     PAWLY_PUBLIC_URL: ${PAWLY_PUBLIC_URL:-}
+    PAWLY_CORS_ORIGINS: ${PAWLY_CORS_ORIGINS:-}
     MONGO_URI: mongodb://mongodb:27017/pawlydb
     JWT_SECRET: ${JWT_SECRET:?Configura JWT_SECRET}
     SESSION_TTL: 3600
