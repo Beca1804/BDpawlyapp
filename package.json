@@ -11,7 +11,8 @@
     "init:rbac": "node scripts/init-rbac.js",
     "worker": "node src/workers/worker-auditoria.js",
     "demo": "node scripts/demo-server.js",
-    "verify": "node scripts/verificar-tercer-parcial.js"
+    "verify": "node scripts/verificar-tercer-parcial.js",
+    "verify:legales": "node scripts/verificar-documentos-legales.js"
   },
   "keywords": [],
   "author": "",

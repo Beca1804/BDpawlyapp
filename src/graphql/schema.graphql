@@ -313,7 +313,26 @@ type BandejaExtravios {
   alertas: [AlertaExtravio!]!
 }
 
+enum TipoDocumentoLegal {
+  TERMINOS_CONDICIONES
+  AVISO_PRIVACIDAD
+}
+
+# Versión vigente de un documento legal guardado en MongoDB (colección documentos_legales).
+type DocumentoLegal {
+  tipo: TipoDocumentoLegal!
+  titulo: String!
+  # Los párrafos se separan con una línea en blanco.
+  contenido: String!
+  version: Int!
+  # Fecha ISO 8601. Es null si el registro tiene una fecha que no se puede interpretar.
+  fechaActualizacion: String
+}
+
 type Query {
+  # Consulta pública, sin sesión. Devuelve null si ese documento todavía no está publicado.
+  documentoLegal(tipo: TipoDocumentoLegal!): DocumentoLegal
+
   # Cualquier visitante puede consultar una placa publicada por su UUID.
   publicDogId(publicId: ID!): DogIdPublico
   misAlertasExtravios: BandejaExtravios!
