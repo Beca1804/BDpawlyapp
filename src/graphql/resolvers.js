@@ -75,7 +75,7 @@ async function autorizarRuta(usuario, path, method, operation) {
   }
 }
 
-import { listOwnedDogIds, saveOwnedDogId } from '../services/dog-id.js';
+import { findPublicDogId, listOwnedDogIds, saveOwnedDogId } from '../services/dog-id.js';
 import { alertasExtravios, configurarAlertasExtravios } from '../services/alertas-extravios.js';
 
 export const resolvers = {
@@ -85,6 +85,9 @@ export const resolvers = {
   // ========================================
 
   Query: {
+    // Reutiliza la proyección pública y la comprobación de publicación del HTML existente.
+    publicDogId: (_, { publicId }) => findPublicDogId(publicId),
+
     misAlertasExtravios: async (_, __, { usuario }) => {
       if (!usuario) throw errorAutenticacion();
       return alertasExtravios(usuario);
