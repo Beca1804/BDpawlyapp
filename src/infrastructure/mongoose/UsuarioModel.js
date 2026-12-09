@@ -2,6 +2,21 @@
 import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs';
 
+export const correoValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export function passwordValida(password) {
+  return typeof password === 'string' && password.length >= 8 &&
+    Buffer.byteLength(password, 'utf8') <= 72 &&
+    /[!@#$%^&*(),.?":{}|<>_\-+=]/.test(password);
+}
+
+export async function generarHashPassword(password) {
+  if (!passwordValida(password)) {
+    throw new Error('Usa al menos 8 caracteres, un carácter especial y un máximo de 72 bytes.');
+  }
+  return bcrypt.hash(password, 12);
+}
+
 const UsuarioSchema = new mongoose.Schema(
   {
     nombre: {
@@ -19,7 +34,7 @@ const UsuarioSchema = new mongoose.Schema(
       lowercase: true,
       trim: true,
       match: [
-        /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+        correoValido,
         'El correo electrónico no tiene un formato válido'
       ]
     },
@@ -48,6 +63,20 @@ const UsuarioSchema = new mongoose.Schema(
       trim: true,
       maxlength: [100, 'El nombre de la ciudad es demasiado largo'],
       default: ''
+    },
+
+    correoVerificadoEn: { type: Date, default: null },
+    registroPendienteRbac: { type: Boolean, default: false },
+    versionSesion: { type: Number, default: 0, select: false },
+    avisosCuenta: {
+      type: [{
+        _id: String,
+        destino: String,
+        tipo: String,
+        siguienteIntento: Date
+      }],
+      default: undefined,
+      select: false
     },
 
     alertasExtraviosDesde: {
@@ -79,6 +108,8 @@ const UsuarioSchema = new mongoose.Schema(
   }
 );
 
+UsuarioSchema.index({ 'avisosCuenta.siguienteIntento': 1 }, { sparse: true });
+
 // ========================================
 // GENERAR HASH ANTES DE GUARDAR
 // ========================================
@@ -88,19 +119,7 @@ UsuarioSchema.pre('save', async function () {
   // Solo generar hash cuando la contraseña sea nueva o cambie
   if (!this.isModified('password')) return;
 
-  // Validar contraseña original
-  if (
-    typeof this.password !== 'string' ||
-    this.password.length < 8 ||
-    !/[!@#$%^&*(),.?":{}|<>_\-+=]/.test(this.password)
-  ) {
-    throw new Error(
-      'La contraseña debe tener mínimo 8 caracteres y al menos un carácter especial'
-    );
-  }
-
-  // Convertir la contraseña en un hash bcrypt
-  this.password = await bcrypt.hash(this.password, 12);
+  this.password = await generarHashPassword(this.password);
 });
 
 // ========================================

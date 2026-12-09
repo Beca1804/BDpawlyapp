@@ -2,6 +2,7 @@ import 'dotenv/config';
 
 import fs from 'node:fs';
 import http from 'node:http';
+import { fileURLToPath } from 'node:url';
 import { ApolloServer } from '@apollo/server';
 import { ApolloServerPluginDrainHttpServer } from '@apollo/server/plugin/drainHttpServer';
 import { expressMiddleware } from '@as-integrations/express5';
@@ -14,6 +15,8 @@ import { conectarNeo4j } from './infrastructure/database/neo4j.js';
 import { conectarRedis } from './infrastructure/database/redis.js';
 import { conectarRabbitMQ } from './infrastructure/messaging/rabbitmq.js';
 import { PerroModel } from './infrastructure/mongoose/PerroModel.js';
+import { UsuarioModel } from './infrastructure/mongoose/UsuarioModel.js';
+import { iniciarAvisosCuenta } from './services/accounts.js';
 import { dogIdPage } from './services/dog-id-page.js';
 import { publicBaseUrl } from './services/dog-id.js';
 import { readHealth, writeHealth } from './services/health-sync.js';
@@ -26,6 +29,7 @@ async function iniciarApp() {
   const corsOptions = graphqlCorsOptions();
   await conectarMongo();
   await PerroModel.init();
+  await UsuarioModel.init();
   await conectarRedis();
   await conectarNeo4j();
   // RabbitMQ conserva el modo opcional del servidor existente.
@@ -33,6 +37,9 @@ async function iniciarApp() {
 
   const app = express();
   app.disable('x-powered-by');
+  const trustedHops = Number(process.env.ACCOUNT_TRUST_PROXY_HOPS || 0);
+  if (!Number.isSafeInteger(trustedHops) || trustedHops < 0) throw new Error('ACCOUNT_TRUST_PROXY_HOPS inválido');
+  app.set('trust proxy', trustedHops || false);
   const httpServer = http.createServer(app);
   const server = new ApolloServer({
     typeDefs,
@@ -41,6 +48,9 @@ async function iniciarApp() {
     includeStacktraceInErrorResponses: false
   });
   await server.start();
+  app.get('/pawly-mail-logo.png', (_, res) => {
+    res.sendFile(fileURLToPath(new URL('../public/pawly-mail-logo.png', import.meta.url)), { maxAge: '1d' });
+  });
   app.get('/p/:public_id', dogIdPage);
   app.get('/salud/movil/:perroId', readHealth);
   app.put('/salud/movil/:perroId', writeHealth);
@@ -55,6 +65,7 @@ async function iniciarApp() {
     httpServer.listen(port, resolve);
   });
   console.log(`PAWLYAPP GraphQL listo en el puerto ${port}`);
+  iniciarAvisosCuenta();
 }
 
 iniciarApp();

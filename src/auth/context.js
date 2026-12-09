@@ -9,6 +9,7 @@ import { GraphQLError } from 'graphql';
 
 // Crear el contexto de autenticación para Apollo Server
 export async function crearContexto({ req }) {
+  const ip = req.ip || req.socket?.remoteAddress;
 
   // 1. Obtener el encabezado Authorization
   const authorization = req.headers.authorization || '';
@@ -18,7 +19,8 @@ export async function crearContexto({ req }) {
   if (!authorization) {
     return {
       usuario: null,
-      jti: null
+      jti: null,
+      ip
     };
   }
 
@@ -54,16 +56,18 @@ export async function crearContexto({ req }) {
     }
 
     // 6. Buscar usuario en MongoDB
-    const usuario = await UsuarioModel.findById(payload.sub);
+    const usuario = await UsuarioModel.findById(payload.sub).select('+versionSesion');
 
-    if (!usuario || usuario.estado !== 'ACTIVO') {
+    if (!usuario || usuario.estado !== 'ACTIVO' || usuario.registroPendienteRbac ||
+        (payload.ver ?? 0) !== (usuario.versionSesion ?? 0)) {
       throw new Error('Usuario inexistente o inactivo');
     }
 
     // 7. Devolver contexto autorizado
     return {
       usuario,
-      jti: payload.jti
+      jti: payload.jti,
+      ip
     };
 
   } catch (error) {

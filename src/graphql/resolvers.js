@@ -4,6 +4,8 @@ import { GraphQLError } from 'graphql';
 
 import { redisClient } from '../infrastructure/database/redis.js';
 import { generarToken, SESSION_TTL } from '../auth/jwt.js';
+import { activarRegistroConRbac, cuentaMutations } from '../services/accounts.js';
+import { errorCuenta } from '../services/account-codes.js';
 
 import {
   publicarEventoAuditoria
@@ -79,6 +81,9 @@ import { findPublicDogId, listOwnedDogIds, saveOwnedDogId } from '../services/do
 import { alertasExtravios, configurarAlertasExtravios } from '../services/alertas-extravios.js';
 
 export const resolvers = {
+  Usuario: {
+    correoVerificado: usuario => usuario.correoVerificadoEn ? true : null
+  },
 
   // ========================================
   // QUERIES
@@ -428,6 +433,7 @@ export const resolvers = {
   // ========================================
 
   Mutation: {
+    ...cuentaMutations,
     configurarAlertasExtravios: async (_, { habilitadas }, { usuario }) => {
       if (!usuario) throw errorAutenticacion();
       return configurarAlertasExtravios(usuario._id, habilitadas);
@@ -447,23 +453,25 @@ export const resolvers = {
       // 1. Buscar usuario incluyendo su contraseña
       const usuario = await UsuarioModel.findOne({
         correo: correo.trim().toLowerCase()
-      }).select('+password');
+      }).select('+password +versionSesion');
 
-      if (!usuario) {
-        throw new Error('Correo o contraseña incorrectos');
+      if (!usuario || Buffer.byteLength(password, 'utf8') > 1024 ||
+          !await usuario.compararPassword(password)) {
+        throw errorCuenta('INVALID_CREDENTIALS', 'Correo o contraseña incorrectos.');
       }
 
-      // 2. Verificar contraseña con bcrypt
-      const passwordCorrecta =
-        await usuario.compararPassword(password);
-
-      if (!passwordCorrecta) {
-        throw new Error('Correo o contraseña incorrectos');
+      if (usuario.registroPendienteRbac) {
+        await activarRegistroConRbac(usuario);
+        const vigente = await UsuarioModel.findById(usuario._id).select('+versionSesion');
+        if (!vigente || vigente.registroPendienteRbac || vigente.versionSesion !== usuario.versionSesion) {
+          throw errorCuenta('INVALID_CREDENTIALS', 'Correo o contraseña incorrectos.');
+        }
+        usuario.estado = vigente.estado;
       }
 
       // 3. Verificar estado del usuario
       if (usuario.estado !== 'ACTIVO') {
-        throw new Error('Usuario inactivo o bloqueado');
+        throw errorCuenta('INVALID_CREDENTIALS', 'Correo o contraseña incorrectos.');
       }
 
       // 4. Generar JWT con jti único
@@ -518,44 +526,16 @@ export const resolvers = {
 
 
     crearUsuario: async (_, { input }) => {
-
-      // 1. Impedir que el cliente elija su rol o estado
-      const {
-        rol,
-        estado,
-        ...datosUsuario
-      } = input;
-
-      // 2. Crear usuario normal en MongoDB
-      const usuario = new UsuarioModel({
-        ...datosUsuario,
-        rol: 'USUARIO',
-        estado: 'ACTIVO'
-      });
-
-      const nuevoUsuario = await usuario.save();
-
-      // 3. Asignar automáticamente el rol TUTOR en Neo4j
+      // Los clientes anteriores siguen registrando cuentas mientras se valida el envío de códigos.
+      const { rol, estado, ...datosUsuario } = input;
+      const usuario = await UsuarioModel.create({ ...datosUsuario, rol: 'USUARIO', estado: 'ACTIVO' });
       try {
-        await asignarRolTutor(nuevoUsuario._id.toString());
-
-        console.log(
-          '[REGISTRO] Usuario registrado en MongoDB y Neo4j'
-        );
-
-      } catch (error) {
-        console.error(
-          '[REGISTRO] Error al asignar rol en Neo4j:',
-          error.message
-        );
-
-        throw new Error(
-          'Usuario creado en MongoDB, pero no se pudo asignar el rol en Neo4j.'
-        );
+        await asignarRolTutor(usuario.id);
+      } catch {
+        console.error('[REGISTRO] No se pudo asignar el rol en Neo4j.');
+        throw errorCuenta('SERVICE_UNAVAILABLE', 'Usuario creado en MongoDB, pero no se pudo asignar el rol en Neo4j.');
       }
-
-      // 4. Devolver usuario registrado
-      return nuevoUsuario;
+      return usuario;
     },
 
 

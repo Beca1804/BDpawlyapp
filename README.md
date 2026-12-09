@@ -24,7 +24,9 @@ Las tres cuentas locales son `tutor@pawly.local`, `admin@pawly.local` y `superad
 
 En `pawly-redis`, abre **Connect** y copia la **Internal URL** si la API está en el mismo workspace y región. Si la API se conecta desde otra red, usa la **External URL** con los rangos de IP de salida de la API autorizados en `pawly-redis`. En **Environment** del servicio web que ejecuta `node src/index.js` (`api` en Docker Compose), guarda la URL completa como `REDIS_URL`, incluido `rediss://` para la conexión externa.
 
-La API da prioridad a `REDIS_URL`. Solo la API usa Redis para las sesiones y la caché de razas. `worker-auditoria`, `init-rbac`, `init-scylla` y `demo` no requieren variables de Redis en Render. En local, Docker Compose conecta la API a `redis-stack:6379` con `REDIS_PASSWORD`.
+La API da prioridad a `REDIS_URL`. Solo la API usa Redis para sesiones, caché de razas y códigos de cuenta. `worker-auditoria`, `init-rbac`, `init-scylla` y `demo` no requieren variables de Redis en Render. En local, Docker Compose conecta la API a `redis-stack:6379` con `REDIS_PASSWORD`.
+
+Consulta el [contrato de Cuenta Pawly para Android y Web](docs/Contrato_GraphQL_Android.md) y la [configuración del correo transaccional en Render](docs/Correo_Cuenta_Pawly.md).
 
 Conserva el `JWT_SECRET` del servicio web. `SESSION_TTL` y `HISTORY_CACHE_TTL` son variables opcionales, expresadas en segundos. Sus valores predeterminados son `3600` para JWT y sesión, y `60` para la caché de razas. Si la instancia gratuita de Render se reinicia, se pierden las sesiones activas y los usuarios deben iniciar sesión de nuevo.
 
