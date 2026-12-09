@@ -9,6 +9,8 @@ const RegistroActividadSchema = new mongoose.Schema(
       index: true
     },
 
+    registroOrigen: String,
+
     fecha: {
       type: Date,
       required: [true, 'La fecha de actividad es obligatoria'],
@@ -65,6 +67,12 @@ RegistroActividadSchema.pre('save', function () {
 });
 
 RegistroActividadSchema.index({ perroId: 1, fecha: -1 });
+
+// Los paseos anteriores no necesitan identificador de origen ni cambian con este índice.
+RegistroActividadSchema.index({ perroId: 1, registroOrigen: 1 }, {
+  unique: true,
+  partialFilterExpression: { registroOrigen: { $type: 'string' } }
+});
 
 RegistroActividadSchema.index({ fecha: -1 });
 

@@ -88,6 +88,10 @@ GraphQL permite `https://pawly-web-chi.vercel.app`, `https://pawly-web.onrender.
 2. Desde Pawly Web en Vercel, verifica `login`, `me`, `miMenu`, `listarPerros`, `listarRazas` y `misDogIds` con una cuenta de prueba. Comprueba que `listarUsuarios` funcione con un administrador y que el tutor reciba `FORBIDDEN`. En una pestaña privada abre `/p/{publicId}` con una placa de prueba publicada y verifica que solo se muestren los campos autorizados. Comprueba la misma placa con el origen impreso en su QR anterior.
 3. Después de las verificaciones, configura `PAWLY_PUBLIC_URL=https://pawly-web-chi.vercel.app` en la API de Render y aplica el cambio mediante un despliegue. Revisa que `misDogIds` devuelva el nuevo origen para `urlPublica` con el mismo `publicId`. Conserva la ruta HTML `/p/:public_id` del backend y los dominios de los QR anteriores.
 
+## Actividad de Tracker
+
+Android guarda cada paseo terminado en el teléfono y, si se eligió una mascota de Cuenta Pawly, envía sus métricas al actualizar Inicio. `registrarActividad` admite un UUID en `registroOrigen` para que un reintento conserve el mismo registro. El servidor comprueba la propiedad de la mascota antes de guardar o devolver la actividad. La web y Android consultan pasos, distancia y duración mediante `listarActividadPorPerro`. Las coordenadas del recorrido permanecen en el dispositivo que registró el paseo.
+
 ## Alertas de extravío y registro de mascotas
 
 `configurarAlertasExtravios` registra el consentimiento de la cuenta con su
