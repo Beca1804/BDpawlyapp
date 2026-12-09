@@ -6,7 +6,8 @@ import test from 'node:test';
 import { buildSchema, parse, validate } from 'graphql';
 
 const typedefs = readFileSync(new URL('../src/graphql/schema.graphql', import.meta.url), 'utf8');
-const contrato = readFileSync(new URL('../docs/Contrato_GraphQL_Android.md', import.meta.url), 'utf8');
+// Git puede dejar los ejemplos con saltos de línea de Windows en el checkout.
+const contrato = readFileSync(new URL('../docs/Contrato_GraphQL_Android.md', import.meta.url), 'utf8').replaceAll('\r\n', '\n');
 
 test('las operaciones documentadas son válidas en el esquema GraphQL', () => {
   const schema = buildSchema(typedefs);

@@ -630,16 +630,37 @@ export const resolvers = {
         throw errorProhibido();
       }
 
-      // 4. Crear el registro de actividad
+      // El UUID se genera una vez al iniciar el paseo. Un reintento conserva el registro original.
+      const origen = input.registroOrigen?.toLowerCase();
+      let clave;
+      if (input.registroOrigen != null) {
+        if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(origen)) {
+          throw new GraphQLError('El identificador del paseo no es válido.', { extensions: { code: 'BAD_USER_INPUT' } });
+        }
+        await RegistroActividadModel.init();
+        clave = { perroId: perro._id, registroOrigen: origen };
+        const anterior = await RegistroActividadModel.findOne(clave);
+        if (anterior) return anterior;
+      }
       const actividad = new RegistroActividadModel({
         ...input,
+        registroOrigen: origen,
         metaPasos:
           input.metaPasos !== undefined
             ? input.metaPasos
             : perro.metaPasos
       });
 
-      return await actividad.save();
+      try {
+        return await actividad.save();
+      } catch (error) {
+        // Otra petición con el mismo UUID pudo guardar primero.
+        if (clave && error.code === 11000 && error.keyPattern?.registroOrigen) {
+          const guardada = await RegistroActividadModel.findOne(clave);
+          if (guardada) return guardada;
+        }
+        throw error;
+      }
     },
 
     agregarVacuna: async (_, { perroId, input }, { usuario }) => {
