@@ -1,0 +1,669 @@
+[
+  {
+    "nombre": "Labrador Retriever",
+    "tamanoPromedio": "GRANDE",
+    "esperanzaVidaMin": 11,
+    "esperanzaVidaMax": 13,
+    "paisOrigen": "Canadá y Reino Unido",
+    "temperamento": [
+      "Sociable, cooperativo y dado a cobrar objetos."
+    ],
+    "nivelEnergia": "ALTO",
+    "descripcion": "Sociable, cooperativo y dado a cobrar objetos.",
+    "estado": "ACTIVA",
+    "idAnterior": "6aff4d626283ae7a252fce18"
+  },
+  {
+    "nombre": "Golden Retriever",
+    "tamanoPromedio": "GRANDE",
+    "esperanzaVidaMin": 10,
+    "esperanzaVidaMax": 12,
+    "paisOrigen": "Escocia, Reino Unido",
+    "temperamento": [
+      "Afable, receptivo al entrenamiento y activo."
+    ],
+    "nivelEnergia": "ALTO",
+    "descripcion": "Afable, receptivo al entrenamiento y activo.",
+    "estado": "ACTIVA",
+    "idAnterior": "6aff4d626283ae7a252fce17"
+  },
+  {
+    "nombre": "Pastor Alemán",
+    "tamanoPromedio": "GRANDE",
+    "esperanzaVidaMin": 12,
+    "esperanzaVidaMax": 14,
+    "paisOrigen": "Alemania",
+    "temperamento": [
+      "Atento, seguro y con disposición para trabajar con su guía."
+    ],
+    "nivelEnergia": "ALTO",
+    "descripcion": "Atento, seguro y con disposición para trabajar con su guía.",
+    "estado": "ACTIVA",
+    "idAnterior": "6aff4dd485d34382a144df56"
+  },
+  {
+    "nombre": "Bulldog Francés",
+    "tamanoPromedio": "PEQUEÑO",
+    "esperanzaVidaMin": 10,
+    "esperanzaVidaMax": 12,
+    "paisOrigen": "Francia y Reino Unido",
+    "temperamento": [
+      "Juguetón, afectuoso y con interés por la compañía humana."
+    ],
+    "nivelEnergia": "MEDIO",
+    "descripcion": "Juguetón, afectuoso y con interés por la compañía humana.",
+    "estado": "ACTIVA",
+    "idAnterior": "6aff4fc478a1be40641c0905"
+  },
+  {
+    "nombre": "Chihuahua",
+    "tamanoPromedio": "PEQUEÑO",
+    "esperanzaVidaMin": 14,
+    "esperanzaVidaMax": 16,
+    "paisOrigen": "México",
+    "temperamento": [
+      "Vivaz, alerta y cercano a sus cuidadores."
+    ],
+    "nivelEnergia": "MEDIO",
+    "descripcion": "Vivaz, alerta y cercano a sus cuidadores.",
+    "estado": "ACTIVA",
+    "idAnterior": "6aff4e3585d34382a144df58"
+  },
+  {
+    "nombre": "Pug",
+    "tamanoPromedio": "PEQUEÑO",
+    "esperanzaVidaMin": 13,
+    "esperanzaVidaMax": 15,
+    "paisOrigen": "China",
+    "temperamento": [
+      "Sociable, afectuoso y orientado a la compañía."
+    ],
+    "nivelEnergia": "MEDIO",
+    "descripcion": "Sociable, afectuoso y orientado a la compañía.",
+    "estado": "ACTIVA"
+  },
+  {
+    "nombre": "Beagle",
+    "tamanoPromedio": "MEDIANO",
+    "esperanzaVidaMin": 10,
+    "esperanzaVidaMax": 15,
+    "paisOrigen": "Inglaterra, Reino Unido",
+    "temperamento": [
+      "Curioso, sociable y muy motivado por los olores."
+    ],
+    "nivelEnergia": "ALTO",
+    "descripcion": "Curioso, sociable y muy motivado por los olores.",
+    "estado": "ACTIVA",
+    "idAnterior": "6aff4dd185d34382a144df54"
+  },
+  {
+    "nombre": "Poodle",
+    "tamanoPromedio": "MEDIANO",
+    "esperanzaVidaMin": 10,
+    "esperanzaVidaMax": 18,
+    "paisOrigen": "Alemania y Francia",
+    "temperamento": [
+      "Atento, activo y dispuesto a aprender."
+    ],
+    "nivelEnergia": "ALTO",
+    "descripcion": "Atento, activo y dispuesto a aprender.",
+    "estado": "ACTIVA",
+    "idAnterior": "6aff4dd485d34382a144df57"
+  },
+  {
+    "nombre": "Rottweiler",
+    "tamanoPromedio": "GRANDE",
+    "esperanzaVidaMin": 9,
+    "esperanzaVidaMax": 10,
+    "paisOrigen": "Alemania",
+    "temperamento": [
+      "Seguro, reservado con desconocidos y receptivo a un manejo constante."
+    ],
+    "nivelEnergia": "ALTO",
+    "descripcion": "Seguro, reservado con desconocidos y receptivo a un manejo constante.",
+    "estado": "ACTIVA"
+  },
+  {
+    "nombre": "Schnauzer",
+    "tamanoPromedio": "MEDIANO",
+    "esperanzaVidaMin": 13,
+    "esperanzaVidaMax": 16,
+    "paisOrigen": "Alemania",
+    "temperamento": [
+      "Vigilante, despierto y con iniciativa."
+    ],
+    "nivelEnergia": "ALTO",
+    "descripcion": "Vigilante, despierto y con iniciativa.",
+    "estado": "ACTIVA",
+    "idAnterior": "6aff4e7985d34382a144df5a"
+  },
+  {
+    "nombre": "Border Collie",
+    "tamanoPromedio": "MEDIANO",
+    "esperanzaVidaMin": 12,
+    "esperanzaVidaMax": 15,
+    "paisOrigen": "Frontera de Escocia e Inglaterra",
+    "temperamento": [
+      "Muy atento a las señales y motivado por tareas sostenidas."
+    ],
+    "nivelEnergia": "ALTO",
+    "descripcion": "Muy atento a las señales y motivado por tareas sostenidas.",
+    "estado": "ACTIVA",
+    "idAnterior": "6aff4dd185d34382a144df55"
+  },
+  {
+    "nombre": "Dachshund",
+    "tamanoPromedio": "PEQUEÑO",
+    "esperanzaVidaMin": 12,
+    "esperanzaVidaMax": 16,
+    "paisOrigen": "Alemania",
+    "temperamento": [
+      "Curioso, decidido y dispuesto a rastrear."
+    ],
+    "nivelEnergia": "MEDIO",
+    "descripcion": "Curioso, decidido y dispuesto a rastrear.",
+    "estado": "ACTIVA",
+    "idAnterior": "6aff4f20a16ef4825f64f6c9"
+  },
+  {
+    "nombre": "Husky Siberiano",
+    "tamanoPromedio": "GRANDE",
+    "esperanzaVidaMin": 12,
+    "esperanzaVidaMax": 14,
+    "paisOrigen": "Siberia, Rusia",
+    "temperamento": [
+      "Sociable, activo y con inclinación a desplazarse largas distancias."
+    ],
+    "nivelEnergia": "ALTO",
+    "descripcion": "Sociable, activo y con inclinación a desplazarse largas distancias.",
+    "estado": "ACTIVA",
+    "idAnterior": "6aff4f1da16ef4825f64f6c6"
+  },
+  {
+    "nombre": "Cocker Spaniel",
+    "tamanoPromedio": "MEDIANO",
+    "esperanzaVidaMin": 10,
+    "esperanzaVidaMax": 14,
+    "paisOrigen": "Estados Unidos",
+    "temperamento": [
+      "Afectuoso, vivaz y normalmente receptivo a las señales de su guía."
+    ],
+    "nivelEnergia": "MEDIO",
+    "descripcion": "Afectuoso, vivaz y normalmente receptivo a las señales de su guía.",
+    "estado": "ACTIVA",
+    "idAnterior": "6aff4f1da16ef4825f64f6c7"
+  },
+  {
+    "nombre": "Basset Hound",
+    "tamanoPromedio": "MEDIANO",
+    "esperanzaVidaMin": 12,
+    "esperanzaVidaMax": 13,
+    "paisOrigen": "Francia y Reino Unido",
+    "temperamento": [
+      "Tranquilo en casa, persistente al seguir un rastro y sociable."
+    ],
+    "nivelEnergia": "MEDIO",
+    "descripcion": "Tranquilo en casa, persistente al seguir un rastro y sociable.",
+    "estado": "ACTIVA"
+  },
+  {
+    "nombre": "Bóxer",
+    "tamanoPromedio": "GRANDE",
+    "esperanzaVidaMin": 10,
+    "esperanzaVidaMax": 12,
+    "paisOrigen": "Alemania",
+    "temperamento": [
+      "Juguetón, vigilante y muy apegado a su familia."
+    ],
+    "nivelEnergia": "ALTO",
+    "descripcion": "Juguetón, vigilante y muy apegado a su familia.",
+    "estado": "ACTIVA",
+    "idAnterior": "6aff4e7c85d34382a144df5c"
+  },
+  {
+    "nombre": "Akita Inu",
+    "tamanoPromedio": "GRANDE",
+    "esperanzaVidaMin": 10,
+    "esperanzaVidaMax": 12,
+    "paisOrigen": "Japón",
+    "temperamento": [
+      "Alerta, digno y habitualmente reservado con personas nuevas."
+    ],
+    "nivelEnergia": "MEDIO",
+    "descripcion": "Alerta, digno y habitualmente reservado con personas nuevas.",
+    "estado": "ACTIVA"
+  },
+  {
+    "nombre": "Weimaraner",
+    "tamanoPromedio": "GRANDE",
+    "esperanzaVidaMin": 10,
+    "esperanzaVidaMax": 13,
+    "paisOrigen": "Alemania",
+    "temperamento": [
+      "Enérgico, atento a su guía y explorador."
+    ],
+    "nivelEnergia": "ALTO",
+    "descripcion": "Enérgico, atento a su guía y explorador.",
+    "estado": "ACTIVA"
+  },
+  {
+    "nombre": "Doberman",
+    "tamanoPromedio": "GRANDE",
+    "esperanzaVidaMin": 10,
+    "esperanzaVidaMax": 12,
+    "paisOrigen": "Alemania",
+    "temperamento": [
+      "Vigilante, rápido para aprender y orientado al trabajo con su guía."
+    ],
+    "nivelEnergia": "ALTO",
+    "descripcion": "Vigilante, rápido para aprender y orientado al trabajo con su guía.",
+    "estado": "ACTIVA"
+  },
+  {
+    "nombre": "Yorkshire Terrier",
+    "tamanoPromedio": "PEQUEÑO",
+    "esperanzaVidaMin": 11,
+    "esperanzaVidaMax": 15,
+    "paisOrigen": "Inglaterra, Reino Unido",
+    "temperamento": [
+      "Despierto, vivaz y atento a su entorno."
+    ],
+    "nivelEnergia": "MEDIO",
+    "descripcion": "Despierto, vivaz y atento a su entorno.",
+    "estado": "ACTIVA"
+  },
+  {
+    "nombre": "Xoloitzcuintle",
+    "tamanoPromedio": "MEDIANO",
+    "esperanzaVidaMin": 13,
+    "esperanzaVidaMax": 18,
+    "paisOrigen": "México",
+    "temperamento": [
+      "Atento, cercano a su familia y con frecuencia reservado con desconocidos."
+    ],
+    "nivelEnergia": "MEDIO",
+    "descripcion": "Atento, cercano a su familia y con frecuencia reservado con desconocidos.",
+    "estado": "ACTIVA"
+  },
+  {
+    "nombre": "Shiba Inu",
+    "tamanoPromedio": "PEQUEÑO",
+    "esperanzaVidaMin": 13,
+    "esperanzaVidaMax": 16,
+    "paisOrigen": "Japón",
+    "temperamento": [
+      "Independiente, despierto y observador."
+    ],
+    "nivelEnergia": "MEDIO",
+    "descripcion": "Independiente, despierto y observador.",
+    "estado": "ACTIVA",
+    "idAnterior": "6aff4e7985d34382a144df59"
+  },
+  {
+    "nombre": "Samoyedo",
+    "tamanoPromedio": "GRANDE",
+    "esperanzaVidaMin": 12,
+    "esperanzaVidaMax": 14,
+    "paisOrigen": "Rusia septentrional y Siberia",
+    "temperamento": [
+      "Sociable, activo y acostumbrado al trabajo cooperativo."
+    ],
+    "nivelEnergia": "ALTO",
+    "descripcion": "Sociable, activo y acostumbrado al trabajo cooperativo.",
+    "estado": "ACTIVA"
+  },
+  {
+    "nombre": "Malamute de Alaska",
+    "tamanoPromedio": "GRANDE",
+    "esperanzaVidaMin": 10,
+    "esperanzaVidaMax": 14,
+    "paisOrigen": "Alaska, Estados Unidos",
+    "temperamento": [
+      "Afectuoso, fuerte e independiente al trabajar."
+    ],
+    "nivelEnergia": "ALTO",
+    "descripcion": "Afectuoso, fuerte e independiente al trabajar.",
+    "estado": "ACTIVA"
+  },
+  {
+    "nombre": "Pastor Australiano",
+    "tamanoPromedio": "MEDIANO",
+    "esperanzaVidaMin": 12,
+    "esperanzaVidaMax": 15,
+    "paisOrigen": "Estados Unidos",
+    "temperamento": [
+      "Inteligente, enérgico y concentrado en el trabajo."
+    ],
+    "nivelEnergia": "ALTO",
+    "descripcion": "Inteligente, enérgico y concentrado en el trabajo.",
+    "estado": "ACTIVA"
+  },
+  {
+    "nombre": "Boyero Australiano",
+    "tamanoPromedio": "MEDIANO",
+    "esperanzaVidaMin": 12,
+    "esperanzaVidaMax": 16,
+    "paisOrigen": "Australia",
+    "temperamento": [
+      "Tenaz, vigilante y muy orientado a tareas."
+    ],
+    "nivelEnergia": "ALTO",
+    "descripcion": "Tenaz, vigilante y muy orientado a tareas.",
+    "estado": "ACTIVA"
+  },
+  {
+    "nombre": "Corgi Galés de Pembroke",
+    "tamanoPromedio": "PEQUEÑO",
+    "esperanzaVidaMin": 12,
+    "esperanzaVidaMax": 13,
+    "paisOrigen": "Gales, Reino Unido",
+    "temperamento": [
+      "Despierto, sociable y atento al movimiento."
+    ],
+    "nivelEnergia": "MEDIO",
+    "descripcion": "Despierto, sociable y atento al movimiento.",
+    "estado": "ACTIVA"
+  },
+  {
+    "nombre": "Corgi Galés de Cardigan",
+    "tamanoPromedio": "PEQUEÑO",
+    "esperanzaVidaMin": 12,
+    "esperanzaVidaMax": 15,
+    "paisOrigen": "Gales, Reino Unido",
+    "temperamento": [
+      "Atento, adaptable y receptivo al entrenamiento."
+    ],
+    "nivelEnergia": "MEDIO",
+    "descripcion": "Atento, adaptable y receptivo al entrenamiento.",
+    "estado": "ACTIVA"
+  },
+  {
+    "nombre": "Shih Tzu",
+    "tamanoPromedio": "PEQUEÑO",
+    "esperanzaVidaMin": 10,
+    "esperanzaVidaMax": 18,
+    "paisOrigen": "Tíbet y China",
+    "temperamento": [
+      "Afectuoso, sociable y aficionado a la compañía."
+    ],
+    "nivelEnergia": "BAJO",
+    "descripcion": "Afectuoso, sociable y aficionado a la compañía.",
+    "estado": "ACTIVA"
+  },
+  {
+    "nombre": "Bichón Maltés",
+    "tamanoPromedio": "PEQUEÑO",
+    "esperanzaVidaMin": 12,
+    "esperanzaVidaMax": 15,
+    "paisOrigen": "Mediterráneo central",
+    "temperamento": [
+      "Vivaz, amable y cercano a las personas."
+    ],
+    "nivelEnergia": "MEDIO",
+    "descripcion": "Vivaz, amable y cercano a las personas.",
+    "estado": "ACTIVA"
+  },
+  {
+    "nombre": "Pomerania",
+    "tamanoPromedio": "PEQUEÑO",
+    "esperanzaVidaMin": 12,
+    "esperanzaVidaMax": 16,
+    "paisOrigen": "Pomerania, Europa central",
+    "temperamento": [
+      "Vivaz, alerta y curioso."
+    ],
+    "nivelEnergia": "MEDIO",
+    "descripcion": "Vivaz, alerta y curioso.",
+    "estado": "ACTIVA",
+    "idAnterior": "6aff4f20a16ef4825f64f6c8"
+  },
+  {
+    "nombre": "Bichón Frisé",
+    "tamanoPromedio": "PEQUEÑO",
+    "esperanzaVidaMin": 14,
+    "esperanzaVidaMax": 15,
+    "paisOrigen": "Francia y Bélgica",
+    "temperamento": [
+      "Alegre, sociable y acostumbrado a la vida en compañía."
+    ],
+    "nivelEnergia": "MEDIO",
+    "descripcion": "Alegre, sociable y acostumbrado a la vida en compañía.",
+    "estado": "ACTIVA"
+  },
+  {
+    "nombre": "Cavalier King Charles Spaniel",
+    "tamanoPromedio": "PEQUEÑO",
+    "esperanzaVidaMin": 12,
+    "esperanzaVidaMax": 15,
+    "paisOrigen": "Inglaterra, Reino Unido",
+    "temperamento": [
+      "Amable, afectuoso y dispuesto a acompañar a su familia."
+    ],
+    "nivelEnergia": "MEDIO",
+    "descripcion": "Amable, afectuoso y dispuesto a acompañar a su familia.",
+    "estado": "ACTIVA"
+  },
+  {
+    "nombre": "Springer Spaniel Inglés",
+    "tamanoPromedio": "MEDIANO",
+    "esperanzaVidaMin": 12,
+    "esperanzaVidaMax": 14,
+    "paisOrigen": "Inglaterra, Reino Unido",
+    "temperamento": [
+      "Enérgico, atento y muy receptivo a trabajos de cobro y olfato."
+    ],
+    "nivelEnergia": "ALTO",
+    "descripcion": "Enérgico, atento y muy receptivo a trabajos de cobro y olfato.",
+    "estado": "ACTIVA"
+  },
+  {
+    "nombre": "Papillón",
+    "tamanoPromedio": "PEQUEÑO",
+    "esperanzaVidaMin": 14,
+    "esperanzaVidaMax": 16,
+    "paisOrigen": "Francia y Bélgica",
+    "temperamento": [
+      "Despierto, curioso y sorprendentemente activo para su tamaño."
+    ],
+    "nivelEnergia": "MEDIO",
+    "descripcion": "Despierto, curioso y sorprendentemente activo para su tamaño.",
+    "estado": "ACTIVA"
+  },
+  {
+    "nombre": "Dálmata",
+    "tamanoPromedio": "GRANDE",
+    "esperanzaVidaMin": 11,
+    "esperanzaVidaMax": 13,
+    "paisOrigen": "Croacia, región de Dalmacia",
+    "temperamento": [
+      "Activo, alerta y capaz de mantener un trote sostenido."
+    ],
+    "nivelEnergia": "ALTO",
+    "descripcion": "Activo, alerta y capaz de mantener un trote sostenido.",
+    "estado": "ACTIVA",
+    "idAnterior": "6aff4e7c85d34382a144df5b"
+  },
+  {
+    "nombre": "Gran Danés",
+    "tamanoPromedio": "GRANDE",
+    "esperanzaVidaMin": 7,
+    "esperanzaVidaMax": 10,
+    "paisOrigen": "Alemania",
+    "temperamento": [
+      "Sociable, paciente y de presencia imponente."
+    ],
+    "nivelEnergia": "MEDIO",
+    "descripcion": "Sociable, paciente y de presencia imponente.",
+    "estado": "ACTIVA"
+  },
+  {
+    "nombre": "San Bernardo",
+    "tamanoPromedio": "GRANDE",
+    "esperanzaVidaMin": 8,
+    "esperanzaVidaMax": 10,
+    "paisOrigen": "Suiza",
+    "temperamento": [
+      "Tranquilo, atento y generalmente amistoso."
+    ],
+    "nivelEnergia": "MEDIO",
+    "descripcion": "Tranquilo, atento y generalmente amistoso.",
+    "estado": "ACTIVA",
+    "idAnterior": "6aff4fc478a1be40641c0906"
+  },
+  {
+    "nombre": "Terranova",
+    "tamanoPromedio": "GRANDE",
+    "esperanzaVidaMin": 9,
+    "esperanzaVidaMax": 10,
+    "paisOrigen": "Terranova, Canadá",
+    "temperamento": [
+      "Paciente, colaborador y habituado al agua."
+    ],
+    "nivelEnergia": "MEDIO",
+    "descripcion": "Paciente, colaborador y habituado al agua.",
+    "estado": "ACTIVA"
+  },
+  {
+    "nombre": "Boyero de Berna",
+    "tamanoPromedio": "GRANDE",
+    "esperanzaVidaMin": 7,
+    "esperanzaVidaMax": 10,
+    "paisOrigen": "Suiza",
+    "temperamento": [
+      "Afable, atento y estrechamente vinculado a su grupo familiar."
+    ],
+    "nivelEnergia": "MEDIO",
+    "descripcion": "Afable, atento y estrechamente vinculado a su grupo familiar.",
+    "estado": "ACTIVA"
+  },
+  {
+    "nombre": "Perro de Agua Portugués",
+    "tamanoPromedio": "MEDIANO",
+    "esperanzaVidaMin": 11,
+    "esperanzaVidaMax": 13,
+    "paisOrigen": "Portugal",
+    "temperamento": [
+      "Activo, colaborador y dispuesto a trabajar cerca de su guía."
+    ],
+    "nivelEnergia": "ALTO",
+    "descripcion": "Activo, colaborador y dispuesto a trabajar cerca de su guía.",
+    "estado": "ACTIVA"
+  },
+  {
+    "nombre": "Vizsla",
+    "tamanoPromedio": "MEDIANO",
+    "esperanzaVidaMin": 12,
+    "esperanzaVidaMax": 14,
+    "paisOrigen": "Hungría",
+    "temperamento": [
+      "Activo, sensible y orientado a su compañero humano."
+    ],
+    "nivelEnergia": "ALTO",
+    "descripcion": "Activo, sensible y orientado a su compañero humano.",
+    "estado": "ACTIVA"
+  },
+  {
+    "nombre": "Braco Alemán de Pelo Corto",
+    "tamanoPromedio": "GRANDE",
+    "esperanzaVidaMin": 10,
+    "esperanzaVidaMax": 12,
+    "paisOrigen": "Alemania",
+    "temperamento": [
+      "Enérgico, cooperativo y motivado por el trabajo de campo."
+    ],
+    "nivelEnergia": "ALTO",
+    "descripcion": "Enérgico, cooperativo y motivado por el trabajo de campo.",
+    "estado": "ACTIVA"
+  },
+  {
+    "nombre": "Crestado Rodesiano",
+    "tamanoPromedio": "GRANDE",
+    "esperanzaVidaMin": 10,
+    "esperanzaVidaMax": 12,
+    "paisOrigen": "África austral",
+    "temperamento": [
+      "Independiente, atlético y atento a su entorno."
+    ],
+    "nivelEnergia": "ALTO",
+    "descripcion": "Independiente, atlético y atento a su entorno.",
+    "estado": "ACTIVA"
+  },
+  {
+    "nombre": "Basenji",
+    "tamanoPromedio": "PEQUEÑO",
+    "esperanzaVidaMin": 13,
+    "esperanzaVidaMax": 14,
+    "paisOrigen": "África central",
+    "temperamento": [
+      "Independiente, rápido y curioso."
+    ],
+    "nivelEnergia": "ALTO",
+    "descripcion": "Independiente, rápido y curioso.",
+    "estado": "ACTIVA"
+  },
+  {
+    "nombre": "Saluki",
+    "tamanoPromedio": "GRANDE",
+    "esperanzaVidaMin": 10,
+    "esperanzaVidaMax": 17,
+    "paisOrigen": "Oriente Próximo",
+    "temperamento": [
+      "Reservado, sensible y rápido en carreras cortas."
+    ],
+    "nivelEnergia": "ALTO",
+    "descripcion": "Reservado, sensible y rápido en carreras cortas.",
+    "estado": "ACTIVA"
+  },
+  {
+    "nombre": "Lebrel Afgano",
+    "tamanoPromedio": "GRANDE",
+    "esperanzaVidaMin": 12,
+    "esperanzaVidaMax": 18,
+    "paisOrigen": "Afganistán",
+    "temperamento": [
+      "Independiente, sensible y reservado hasta conocer a las personas."
+    ],
+    "nivelEnergia": "ALTO",
+    "descripcion": "Independiente, sensible y reservado hasta conocer a las personas.",
+    "estado": "ACTIVA"
+  },
+  {
+    "nombre": "Whippet",
+    "tamanoPromedio": "MEDIANO",
+    "esperanzaVidaMin": 12,
+    "esperanzaVidaMax": 15,
+    "paisOrigen": "Inglaterra, Reino Unido",
+    "temperamento": [
+      "Suave en casa y capaz de aceleraciones rápidas."
+    ],
+    "nivelEnergia": "MEDIO",
+    "descripcion": "Suave en casa y capaz de aceleraciones rápidas.",
+    "estado": "ACTIVA"
+  },
+  {
+    "nombre": "Galgo Inglés",
+    "tamanoPromedio": "GRANDE",
+    "esperanzaVidaMin": 10,
+    "esperanzaVidaMax": 13,
+    "paisOrigen": "Gran Bretaña",
+    "temperamento": [
+      "Sereno en casa y rápido al perseguir estímulos en movimiento."
+    ],
+    "nivelEnergia": "MEDIO",
+    "descripcion": "Sereno en casa y rápido al perseguir estímulos en movimiento.",
+    "estado": "ACTIVA"
+  },
+  {
+    "nombre": "Setter Irlandés",
+    "tamanoPromedio": "GRANDE",
+    "esperanzaVidaMin": 12,
+    "esperanzaVidaMax": 15,
+    "paisOrigen": "Irlanda",
+    "temperamento": [
+      "Entusiasta, sociable y motivado por la exploración."
+    ],
+    "nivelEnergia": "ALTO",
+    "descripcion": "Entusiasta, sociable y motivado por la exploración.",
+    "estado": "ACTIVA"
+  }
+]
